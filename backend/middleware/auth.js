@@ -24,9 +24,7 @@ const protect = async (req, res, next) => {
       console.error(error);
       return res.status(401).json({ message: 'Not authorized, token failed' });
     }
-  }
-
-  if (!token) {
+  } else {
     return res.status(401).json({ message: 'Not authorized, no token' });
   }
 };
