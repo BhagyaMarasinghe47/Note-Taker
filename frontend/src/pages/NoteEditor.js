@@ -23,6 +23,7 @@ const NoteEditor = () => {
     if (!isNewNote) {
       fetchNote();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
   const fetchNote = async () => {
@@ -119,91 +120,102 @@ const NoteEditor = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-gray-100">
         <Navbar />
-        <div className="max-w-5xl mx-auto px-4 py-8">
-          <div className="text-center text-gray-500">Loading note...</div>
+        <div className="max-w-6xl mx-auto px-4 py-8">
+          <div className="text-center py-20">
+            <div className="inline-block animate-spin rounded-full h-16 w-16 border-4 border-blue-500 border-t-transparent mb-4"></div>
+            <p className="text-gray-500 text-lg">Loading note...</p>
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-100">
       <Navbar />
       
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="flex justify-between items-center mb-6">
-          <h1 className="text-3xl font-bold text-gray-900">
-            {isNewNote ? 'Create New Note' : 'Edit Note'}
-          </h1>
-          <button
-            onClick={() => navigate('/notes')}
-            className="text-gray-600 hover:text-gray-900 px-4 py-2 rounded-md text-sm font-medium"
-          >
-            ← Back to Notes
-          </button>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Header */}
+        <div className="bg-blue-500 rounded-lg shadow-lg p-6 mb-8 text-white">
+          <div className="flex justify-between items-center">
+            <div>
+              <h1 className="text-3xl font-bold">
+                {isNewNote ? 'Create New Note' : 'Edit Note'}
+              </h1>
+            </div>
+            <button
+              onClick={() => navigate('/notes')}
+              className="bg-white bg-opacity-20 hover:bg-opacity-30 text-white px-6 py-2 rounded-lg font-medium transition-all flex items-center space-x-2"
+            >
+              <span>←</span>
+              <span>Back</span>
+            </button>
+          </div>
         </div>
 
         {/* Success Message */}
         {successMessage && (
-          <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-6">
-            {successMessage}
+          <div className="bg-green-100 border-2 border-green-400 text-green-800 px-6 py-4 rounded-lg mb-6 shadow-md">
+            <span className="font-semibold">{successMessage}</span>
           </div>
         )}
 
         {/* Error Message */}
         {error && (
-          <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-6">
-            {error}
+          <div className="bg-red-100 border-2 border-red-400 text-red-700 px-6 py-4 rounded-lg mb-6 shadow-md">
+            <span className="font-semibold">{error}</span>
           </div>
         )}
 
         {/* Note Form */}
-        <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+        <div className="bg-white rounded-lg shadow-lg p-8 mb-8">
           <form onSubmit={handleSave}>
-            <div className="mb-6">
-              <label className="block text-gray-700 text-sm font-bold mb-2">
+            <div className="mb-8">
+              <label className="block text-gray-700 text-lg font-bold mb-3">
                 Title
               </label>
               <input
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="Enter note title..."
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                placeholder="Enter an awesome title..."
+                className="w-full px-6 py-4 text-xl border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
                 required
               />
             </div>
 
-            <div className="mb-6">
-              <label className="block text-gray-700 text-sm font-bold mb-2">
+            <div className="mb-8">
+              <label className="block text-gray-700 text-lg font-bold mb-3">
                 Content
               </label>
-              <ReactQuill
-                theme="snow"
-                value={content}
-                onChange={setContent}
-                modules={modules}
-                formats={formats}
-                placeholder="Write your note here..."
-                className="bg-white"
-                style={{ height: '300px', marginBottom: '50px' }}
-              />
+              <div className="border-2 border-gray-200 rounded-lg overflow-hidden focus-within:ring-2 focus-within:ring-blue-500 transition-all">
+                <ReactQuill
+                  theme="snow"
+                  value={content}
+                  onChange={setContent}
+                  modules={modules}
+                  formats={formats}
+                  placeholder="Start writing your amazing note here..."
+                  className="bg-white"
+                  style={{ height: '400px', marginBottom: '50px' }}
+                />
+              </div>
             </div>
 
-            <div className="flex justify-end gap-3">
+            <div className="flex justify-end gap-3 pt-4">
               <button
                 type="button"
                 onClick={() => navigate('/notes')}
-                className="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg font-medium transition-colors"
+                className="bg-gray-500 hover:bg-gray-600 text-white px-8 py-3 rounded-lg font-semibold transition-all shadow-md"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium transition-colors disabled:bg-blue-400"
+                className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-all disabled:opacity-50 shadow-md"
               >
                 {saving ? 'Saving...' : (isNewNote ? 'Create Note' : 'Save Changes')}
               </button>
@@ -213,48 +225,60 @@ const NoteEditor = () => {
 
         {/* Collaborators Section */}
         {!isNewNote && (
-          <div className="bg-white rounded-lg shadow-md p-6">
-            <h2 className="text-xl font-bold text-gray-900 mb-4">Collaborators</h2>
+          <div className="bg-white rounded-lg shadow-lg p-8">
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">
+              Collaborators
+            </h2>
             
-            <form onSubmit={handleAddCollaborator} className="mb-6">
-              <div className="flex gap-2">
+            <form onSubmit={handleAddCollaborator} className="mb-8">
+              <div className="flex gap-3">
                 <input
                   type="email"
                   value={collaboratorEmail}
                   onChange={(e) => setCollaboratorEmail(e.target.value)}
                   placeholder="Enter collaborator email (e.g., admin@123)"
-                  className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="flex-1 px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
                 />
                 <button
                   type="submit"
-                  className="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg font-medium transition-colors"
+                  className="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg font-semibold transition-all shadow-md"
                 >
                   Add
                 </button>
               </div>
-              <p className="text-sm text-gray-500 mt-2">
-                Add other users to collaborate on this note
+              <p className="text-sm text-gray-500 mt-3">
+                Invite others to collaborate on this note
               </p>
             </form>
 
             {collaborators.length > 0 ? (
-              <div className="space-y-2">
+              <div className="space-y-3">
+                <p className="text-sm text-gray-600 mb-4 font-medium">
+                  {collaborators.length} collaborator{collaborators.length > 1 ? 's' : ''} on this note:
+                </p>
                 {collaborators.map((collaborator, index) => (
                   <div
                     key={index}
-                    className="flex items-center justify-between bg-gray-50 px-4 py-3 rounded-lg"
+                    className="flex items-center justify-between bg-blue-50 border-2 border-blue-200 px-6 py-4 rounded-lg hover:shadow-md transition-all"
                   >
-                    <div>
-                      <p className="font-medium text-gray-900">{collaborator.name}</p>
-                      <p className="text-sm text-gray-500">{collaborator.email}</p>
+                    <div className="flex items-center space-x-3">
+                      <div className="bg-blue-600 text-white rounded-full w-12 h-12 flex items-center justify-center text-xl font-bold">
+                        {collaborator.name.charAt(0).toUpperCase()}
+                      </div>
+                      <div>
+                        <p className="font-semibold text-gray-900 text-lg">{collaborator.name}</p>
+                        <p className="text-sm text-gray-600">{collaborator.email}</p>
+                      </div>
                     </div>
+                    <span className="text-green-600 font-semibold">Active</span>
                   </div>
                 ))}
               </div>
             ) : (
-              <p className="text-gray-500 text-center py-4">
-                No collaborators yet. Add someone to collaborate!
-              </p>
+              <div className="text-center py-12 bg-gray-50 rounded-lg border-2 border-dashed border-gray-300">
+                <p className="text-gray-600 text-lg mb-2 font-medium">No collaborators yet</p>
+                <p className="text-gray-500">Invite someone to work together on this note</p>
+              </div>
             )}
           </div>
         )}
