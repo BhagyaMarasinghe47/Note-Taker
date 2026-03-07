@@ -39,7 +39,7 @@ const Register = () => {
     try {
       const data = await register(formData.name, formData.email, formData.password);
       setUser(data);
-      navigate('/dashboard');
+      navigate('/notes');
     } catch (err) {
       setError(err.response?.data?.message || 'Registration failed. Please try again.');
     } finally {

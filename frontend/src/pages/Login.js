@@ -25,7 +25,7 @@ const Login = () => {
     try {
       const data = await login(formData.email, formData.password);
       setUser(data);
-      navigate('/dashboard');
+      navigate('/notes');
     } catch (err) {
       setError(err.response?.data?.message || 'Login failed. Please try again.');
     } finally {

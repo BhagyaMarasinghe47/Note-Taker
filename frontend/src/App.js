@@ -3,6 +3,8 @@ import { AuthProvider } from './context/AuthContext';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
+import Notes from './pages/Notes';
+import NoteEditor from './pages/NoteEditor';
 import PrivateRoute from './components/PrivateRoute';
 import './App.css';
 
@@ -25,8 +27,26 @@ function App() {
             }
           />
           
+          <Route
+            path="/notes"
+            element={
+              <PrivateRoute>
+                <Notes />
+              </PrivateRoute>
+            }
+          />
+          
+          <Route
+            path="/notes/:id"
+            element={
+              <PrivateRoute>
+                <NoteEditor />
+              </PrivateRoute>
+            }
+          />
+          
           {/* Default Redirect */}
-          <Route path="/" element={<Navigate to="/dashboard" replace />} />
+          <Route path="/" element={<Navigate to="/notes" replace />} />
         </Routes>
       </AuthProvider>
     </Router>
