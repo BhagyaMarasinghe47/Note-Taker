@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import Navbar from '../components/Navbar';
-import { getNoteById, createNote, updateNote, addCollaborator } from '../services/notesService';
+import { getNoteById, createNote, updateNote, addCollaborator, deleteNote } from '../services/notesService';
 
 const NoteEditor = () => {
   const { id } = useParams();
@@ -18,6 +18,7 @@ const NoteEditor = () => {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
   useEffect(() => {
     if (!isNewNote) {
@@ -96,6 +97,20 @@ const NoteEditor = () => {
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to add collaborator');
       console.error(err);
+    }
+  };
+
+  const handleDelete = async () => {
+    try {
+      await deleteNote(id);
+      setSuccessMessage('Note deleted successfully!');
+      setTimeout(() => {
+        navigate('/notes');
+      }, 1000);
+    } catch (err) {
+      setError(err.response?.data?.message || 'Failed to delete note');
+      console.error(err);
+      setShowDeleteConfirm(false);
     }
   };
 
@@ -204,21 +219,34 @@ const NoteEditor = () => {
               </div>
             </div>
 
-            <div className="flex justify-end gap-3 pt-4">
-              <button
-                type="button"
-                onClick={() => navigate('/notes')}
-                className="bg-gray-500 hover:bg-gray-600 text-white px-8 py-3 rounded-lg font-semibold transition-all shadow-md"
-              >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                disabled={saving}
-                className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-all disabled:opacity-50 shadow-md"
-              >
-                {saving ? 'Saving...' : (isNewNote ? 'Create Note' : 'Save Changes')}
-              </button>
+            <div className="flex justify-between items-center gap-3 pt-4">
+              <div>
+                {!isNewNote && (
+                  <button
+                    type="button"
+                    onClick={() => setShowDeleteConfirm(true)}
+                    className="bg-red-500 hover:bg-red-600 text-white px-8 py-3 rounded-lg font-semibold transition-all shadow-md"
+                  >
+                    Delete Note
+                  </button>
+                )}
+              </div>
+              <div className="flex gap-3">
+                <button
+                  type="button"
+                  onClick={() => navigate('/notes')}
+                  className="bg-gray-500 hover:bg-gray-600 text-white px-8 py-3 rounded-lg font-semibold transition-all shadow-md"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={saving}
+                  className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-all disabled:opacity-50 shadow-md"
+                >
+                  {saving ? 'Saving...' : (isNewNote ? 'Create Note' : 'Save Changes')}
+                </button>
+              </div>
             </div>
           </form>
         </div>
@@ -280,6 +308,32 @@ const NoteEditor = () => {
                 <p className="text-gray-500">Invite someone to work together on this note</p>
               </div>
             )}
+          </div>
+        )}
+
+        {/* Delete Confirmation Dialog */}
+        {showDeleteConfirm && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+            <div className="bg-white rounded-lg shadow-xl max-w-md w-full p-6">
+              <h3 className="text-xl font-bold text-gray-900 mb-4">Delete Note?</h3>
+              <p className="text-gray-600 mb-6">
+                Are you sure you want to delete this note? This action cannot be undone and all collaborators will lose access.
+              </p>
+              <div className="flex space-x-4">
+                <button
+                  onClick={() => setShowDeleteConfirm(false)}
+                  className="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-3 px-6 rounded-lg transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={handleDelete}
+                  className="flex-1 bg-red-500 hover:bg-red-600 text-white font-semibold py-3 px-6 rounded-lg transition-colors"
+                >
+                  Delete
+                </button>
+              </div>
+            </div>
           </div>
         )}
       </div>

@@ -1,17 +1,9 @@
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { logout } from '../services/authService';
 
 const Navbar = () => {
-  const { user, setUser } = useAuth();
-  const navigate = useNavigate();
+  const { user } = useAuth();
   const location = useLocation();
-
-  const handleLogout = async () => {
-    await logout();
-    setUser(null);
-    navigate('/login');
-  };
 
   const isActive = (path) => location.pathname === path;
 
@@ -54,6 +46,17 @@ const Navbar = () => {
               </Link>
               
               <Link 
+                to="/shared" 
+                className={`${
+                  isActive('/shared') 
+                    ? 'bg-blue-100 text-blue-700 border-blue-300' 
+                    : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
+                } px-4 py-2 rounded-lg text-sm font-semibold transition-all border-2 border-transparent`}
+              >
+                Shared With Me
+              </Link>
+              
+              <Link 
                 to="/notes/new" 
                 className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-all"
               >
@@ -68,29 +71,27 @@ const Navbar = () => {
               <p className="text-gray-500 text-xs">{user?.email}</p>
             </div>
             
-            <div className="bg-blue-100 p-2 rounded-lg">
-              <span className="text-xl font-bold text-blue-600">{user?.name?.charAt(0).toUpperCase()}</span>
-            </div>
-            
-            <button
-              onClick={handleLogout}
-              className="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-lg text-sm font-semibold transition-all shadow-sm"
+            <Link 
+              to="/profile"
+              className="flex items-center space-x-2 hover:opacity-80 transition-opacity"
             >
-              Logout
-            </button>
+              <div className="bg-blue-100 p-2 rounded-lg">
+                <span className="text-xl font-bold text-blue-600">{user?.name?.charAt(0).toUpperCase()}</span>
+              </div>
+            </Link>
           </div>
         </div>
       </div>
       
       {/* Mobile Menu */}
-      <div className="md:hidden bg-gray-50 border-t border-gray-200 px-4 pb-3 flex space-x-2">
+      <div className="md:hidden bg-gray-50 border-t border-gray-200 px-4 pb-3 grid grid-cols-4 gap-2">
         <Link 
           to="/dashboard" 
           className={`${
             isActive('/dashboard') 
               ? 'bg-blue-100 text-blue-700' 
               : 'text-gray-600'
-          } px-3 py-2 rounded-lg text-xs font-semibold flex-1 text-center`}
+          } px-2 py-2 rounded-lg text-xs font-semibold text-center`}
         >
           Dashboard
         </Link>
@@ -101,16 +102,31 @@ const Navbar = () => {
             isActive('/notes') 
               ? 'bg-blue-100 text-blue-700' 
               : 'text-gray-600'
-          } px-3 py-2 rounded-lg text-xs font-semibold flex-1 text-center`}
+          } px-2 py-2 rounded-lg text-xs font-semibold text-center`}
         >
-          Notes
+          My Notes
         </Link>
         
         <Link 
-          to="/notes/new" 
-          className="bg-blue-600 text-white px-3 py-2 rounded-lg text-xs font-semibold flex-1 text-center"
+          to="/shared" 
+          className={`${
+            isActive('/shared') 
+              ? 'bg-blue-100 text-blue-700' 
+              : 'text-gray-600'
+          } px-2 py-2 rounded-lg text-xs font-semibold text-center`}
         >
-          + New
+          Shared
+        </Link>
+        
+        <Link 
+          to="/profile" 
+          className={`${
+            isActive('/profile') 
+              ? 'bg-blue-100 text-blue-700' 
+              : 'text-gray-600'
+          } px-2 py-2 rounded-lg text-xs font-semibold text-center`}
+        >
+          Profile
         </Link>
       </div>
     </nav>

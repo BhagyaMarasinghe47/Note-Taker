@@ -5,6 +5,8 @@ import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import Notes from './pages/Notes';
 import NoteEditor from './pages/NoteEditor';
+import SharedWithMe from './pages/SharedWithMe';
+import Profile from './pages/Profile';
 import PrivateRoute from './components/PrivateRoute';
 import './App.css';
 
@@ -41,6 +43,24 @@ function App() {
             element={
               <PrivateRoute>
                 <NoteEditor />
+              </PrivateRoute>
+            }
+          />
+          
+          <Route
+            path="/shared"
+            element={
+              <PrivateRoute>
+                <SharedWithMe />
+              </PrivateRoute>
+            }
+          />
+          
+          <Route
+            path="/profile"
+            element={
+              <PrivateRoute>
+                <Profile />
               </PrivateRoute>
             }
           />

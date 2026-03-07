@@ -11,7 +11,8 @@ const Dashboard = () => {
   const [stats, setStats] = useState({
     totalNotes: 0,
     recentNotes: [],
-    collaboratingNotes: 0
+    collaboratingNotes: 0,
+    sharedNotes: 0
   });
   const [loading, setLoading] = useState(true);
 
@@ -27,10 +28,20 @@ const Dashboard = () => {
         note.collaborators && note.collaborators.length > 0
       ).length;
       
+      // Calculate shared notes (where user is collaborator, not owner)
+      const shared = notes.filter(note => {
+        const isOwner = note.owner._id === user?.id || note.owner._id === user?._id;
+        const isCollaborator = note.collaborators?.some(
+          collab => collab._id === user?.id || collab._id === user?._id
+        );
+        return !isOwner && isCollaborator;
+      }).length;
+      
       setStats({
         totalNotes: notes.length,
         recentNotes: notes.slice(0, 5),
-        collaboratingNotes: collaborating
+        collaboratingNotes: collaborating,
+        sharedNotes: shared
       });
     } catch (err) {
       console.error('Failed to fetch dashboard data:', err);
@@ -80,8 +91,8 @@ const Dashboard = () => {
             borderColor="border-green-200"
           />
           <StatCard
-            title="Active User"
-            value="1"
+            title="Shared Notes"
+            value={loading ? '...' : stats.sharedNotes}
             color="text-indigo-600"
             bgColor="bg-indigo-50"
             borderColor="border-indigo-200"
