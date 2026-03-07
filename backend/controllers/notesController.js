@@ -18,9 +18,10 @@ const createNote = async (req, res) => {
       owner: req.user._id
     });
 
-    res.status(201).json(note);
+    return res.status(201).json(note);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error('Error in createNote:', error);
+    return res.status(500).json({ message: error.message });
   }
 };
 

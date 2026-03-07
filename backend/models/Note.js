@@ -34,9 +34,8 @@ const noteSchema = new mongoose.Schema({
 noteSchema.index({ title: 'text', content: 'text' });
 
 // Update the updatedAt field before saving
-noteSchema.pre('save', function(next) {
+noteSchema.pre('save', function() {
   this.updatedAt = Date.now();
-  next();
 });
 
 module.exports = mongoose.model('Note', noteSchema);
