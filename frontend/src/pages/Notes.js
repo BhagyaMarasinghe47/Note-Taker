@@ -87,17 +87,17 @@ const Notes = () => {
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header with gradient */}
-        <div className="bg-blue-500 rounded-lg shadow-lg p-8 mb-8 text-white">
+        <div className="bg-gradient-to-r from-blue-400 to-indigo-400 rounded-lg shadow-lg p-8 mb-8 text-white">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <div className="mb-4 md:mb-0">
               <h1 className="text-4xl font-bold mb-2">My Notes Collection</h1>
-              <p className="text-blue-100">
+              <p className="text-blue-50">
                 {loading ? 'Loading...' : `${notes.length} note${notes.length !== 1 ? 's' : ''} in your collection`}
               </p>
             </div>
             <Link
               to="/notes/new"
-              className="bg-white hover:bg-gray-100 text-blue-600 px-8 py-4 rounded-lg font-bold transition-all shadow-md flex items-center space-x-2"
+              className="bg-white hover:bg-blue-50 text-blue-600 px-8 py-4 rounded-lg font-bold transition-all shadow-md flex items-center space-x-2"
             >
               <span className="text-xl">+</span>
               <span>New Note</span>
@@ -106,7 +106,7 @@ const Notes = () => {
         </div>
 
         {/* Search Bar with View Toggle */}
-        <div className="bg-white rounded-lg shadow-md p-6 mb-8">
+        <div className="bg-cyan-50 rounded-lg shadow-md p-6 mb-8">
           <form onSubmit={handleSearch} className="flex flex-col md:flex-row gap-4">
             <div className="flex-1">
               <input
@@ -120,7 +120,7 @@ const Notes = () => {
             <div className="flex gap-2">
               <button
                 type="submit"
-                className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors shadow-md"
+                className="bg-blue-400 hover:bg-blue-500 text-white px-8 py-3 rounded-lg font-semibold transition-colors shadow-md"
               >
                 Search
               </button>
@@ -128,7 +128,7 @@ const Notes = () => {
                 <button
                   type="button"
                   onClick={clearSearch}
-                  className="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors shadow-md"
+                  className="bg-gray-400 hover:bg-gray-500 text-white px-6 py-3 rounded-lg font-semibold transition-colors shadow-md"
                 >
                   Clear
                 </button>
@@ -137,14 +137,14 @@ const Notes = () => {
                 <button
                   type="button"
                   onClick={() => setViewMode('grid')}
-                  className={`px-4 py-3 ${viewMode === 'grid' ? 'bg-blue-600 text-white' : 'bg-white text-gray-600 hover:bg-gray-50'} transition-colors`}
+                  className={`px-4 py-3 ${viewMode === 'grid' ? 'bg-blue-400 text-white' : 'bg-white text-gray-600 hover:bg-gray-50'} transition-colors`}
                 >
                   ⊞
                 </button>
                 <button
                   type="button"
                   onClick={() => setViewMode('list')}
-                  className={`px-4 py-3 ${viewMode === 'list' ? 'bg-blue-600 text-white' : 'bg-white text-gray-600 hover:bg-gray-50'} transition-colors`}
+                  className={`px-4 py-3 ${viewMode === 'list' ? 'bg-blue-400 text-white' : 'bg-white text-gray-600 hover:bg-gray-50'} transition-colors`}
                 >
                   ☰
                 </button>
@@ -167,7 +167,7 @@ const Notes = () => {
             <p className="text-gray-500 mt-4 text-lg">Loading your notes...</p>
           </div>
         ) : notes.length === 0 ? (
-          <div className="text-center py-20 bg-white rounded-lg shadow-md">
+          <div className="text-center py-20 bg-cyan-50 rounded-lg shadow-md">
             <h3 className="text-2xl font-bold text-gray-800 mb-3">
               {searchQuery ? 'No notes found' : 'Your notes collection is empty'}
             </h3>
@@ -179,7 +179,7 @@ const Notes = () => {
             {!searchQuery && (
               <Link
                 to="/notes/new"
-                className="inline-flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg font-bold transition-all shadow-md"
+                className="inline-flex items-center space-x-2 bg-blue-400 hover:bg-blue-500 text-white px-8 py-4 rounded-lg font-bold transition-all shadow-md"
               >
                 <span className="text-xl">+</span>
                 <span>Create Your First Note</span>
@@ -220,7 +220,7 @@ const Notes = () => {
                   <div className="flex items-center justify-between text-sm text-gray-600 mb-4 pb-4 border-b border-gray-300">
                     <span className="font-medium">{formatDate(note.updatedAt)}</span>
                     {note.collaborators && note.collaborators.length > 0 && (
-                      <span className="bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-semibold">
+                      <span className="bg-indigo-400 text-white px-3 py-1 rounded-full text-xs font-semibold">
                         {note.collaborators.length} collaborator{note.collaborators.length > 1 ? 's' : ''}
                       </span>
                     )}
@@ -229,13 +229,13 @@ const Notes = () => {
                   <div className="flex gap-2">
                     <button
                       onClick={() => navigate(`/notes/${note._id}`)}
-                      className="flex-1 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-all shadow-sm"
+                      className="flex-1 bg-blue-400 hover:bg-blue-500 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-all shadow-sm"
                     >
                       Edit
                     </button>
                     <button
                       onClick={() => handleDelete(note._id)}
-                      className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-all shadow-sm"
+                      className="bg-rose-400 hover:bg-rose-500 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-all shadow-sm"
                     >
                       Delete
                     </button>

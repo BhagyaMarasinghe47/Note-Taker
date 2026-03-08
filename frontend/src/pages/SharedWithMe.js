@@ -58,7 +58,7 @@ const SharedWithMe = () => {
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
-        <div className="bg-blue-500 text-white rounded-lg shadow-md p-8 mb-8">
+        <div className="bg-gradient-to-r from-blue-400 to-indigo-400 text-white rounded-lg shadow-md p-8 mb-8">
           <h1 className="text-4xl font-bold mb-2">Shared With Me</h1>
           <p className="text-blue-100 text-lg">
             Notes that have been shared with you by other users
@@ -80,7 +80,7 @@ const SharedWithMe = () => {
           </div>
         ) : sharedNotes.length === 0 ? (
           /* Empty State */
-          <div className="bg-white rounded-lg shadow-md p-12 text-center">
+          <div className="bg-cyan-50 rounded-lg shadow-md p-12 text-center">
             <div className="text-gray-400 text-6xl mb-4">📭</div>
             <h2 className="text-2xl font-bold text-gray-900 mb-2">No Shared Notes</h2>
             <p className="text-gray-600 text-lg mb-6">

@@ -66,7 +66,7 @@ function App() {
           />
           
           {/* Default Redirect */}
-          <Route path="/" element={<Navigate to="/notes" replace />} />
+          <Route path="/" element={<Navigate to="/dashboard" replace />} />
         </Routes>
       </AuthProvider>
     </Router>

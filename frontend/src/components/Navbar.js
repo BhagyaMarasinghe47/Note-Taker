@@ -12,9 +12,9 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16">
           <div className="flex items-center space-x-8">
-            <Link to="/notes" className="flex items-center space-x-3 group">
+            <Link to="/dashboard" className="flex items-center space-x-3 group">
               <div className="w-12 h-12 rounded-lg overflow-hidden group-hover:opacity-90 transition-all">
-                <img src="/logo.png" alt="QuickNote Logo" className="w-full h-full object-cover" />
+                <img src="/logo.jpg" alt="QuickNote Logo" className="w-full h-full object-cover" />
               </div>
               <div>
                 <h1 className="text-xl font-bold text-gray-900">QuickNote</h1>

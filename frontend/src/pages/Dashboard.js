@@ -139,26 +139,26 @@ const Dashboard = () => {
         </div>
 
         {/* Quick Actions */}
-        <div className="bg-white rounded-lg shadow-md p-6 mb-8">
+        <div className="bg-cyan-50 rounded-lg shadow-md p-6 mb-8">
           <h2 className="text-2xl font-bold text-gray-900 mb-4">Quick Actions</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <button
               onClick={() => navigate('/notes/new')}
-              className="bg-blue-500 hover:bg-blue-600 text-white p-6 rounded-lg shadow-sm hover:shadow-md transition-all duration-200 flex items-center justify-center"
+              className="bg-blue-400 hover:bg-blue-500 text-white p-6 rounded-lg shadow-sm hover:shadow-md transition-all duration-200 flex items-center justify-center"
             >
               <span className="font-semibold text-lg">Create New Note</span>
             </button>
             
             <button
               onClick={() => navigate('/notes')}
-              className="bg-green-500 hover:bg-green-600 text-white p-6 rounded-lg shadow-sm hover:shadow-md transition-all duration-200 flex items-center justify-center"
+              className="bg-green-400 hover:bg-green-500 text-white p-6 rounded-lg shadow-sm hover:shadow-md transition-all duration-200 flex items-center justify-center"
             >
               <span className="font-semibold text-lg">View All Notes</span>
             </button>
             
             <button
               onClick={() => navigate('/notes')}
-              className="bg-indigo-500 hover:bg-indigo-600 text-white p-6 rounded-lg shadow-sm hover:shadow-md transition-all duration-200 flex items-center justify-center"
+              className="bg-indigo-400 hover:bg-indigo-500 text-white p-6 rounded-lg shadow-sm hover:shadow-md transition-all duration-200 flex items-center justify-center"
             >
               <span className="font-semibold text-lg">Search Notes</span>
             </button>
@@ -166,7 +166,7 @@ const Dashboard = () => {
         </div>
 
         {/* Recent Notes */}
-        <div className="bg-white rounded-lg shadow-md p-6">
+        <div className="bg-cyan-50 rounded-lg shadow-md p-6">
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-2xl font-bold text-gray-900">Recent Notes</h2>
             <Link
@@ -186,7 +186,7 @@ const Dashboard = () => {
               <p className="text-gray-500 mb-6">Start creating your first note to get organized.</p>
               <button
                 onClick={() => navigate('/notes/new')}
-                className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-colors inline-flex items-center space-x-2"
+                className="bg-blue-400 hover:bg-blue-500 text-white px-6 py-3 rounded-lg font-medium transition-colors inline-flex items-center space-x-2"
               >
                 <span>+</span>
                 <span>Create Your First Note</span>
@@ -198,7 +198,7 @@ const Dashboard = () => {
                 <div
                   key={note._id}
                   onClick={() => navigate(`/notes/${note._id}`)}
-                  className="border border-gray-200 rounded-lg p-4 hover:shadow-md hover:border-blue-300 transition-all cursor-pointer bg-gradient-to-r from-white to-gray-50"
+                  className="border border-gray-200 rounded-lg p-4 hover:shadow-md hover:border-blue-300 transition-all cursor-pointer bg-gradient-to-r from-cyan-50 to-blue-50"
                 >
                   <div className="flex items-start justify-between">
                     <div className="flex-1">

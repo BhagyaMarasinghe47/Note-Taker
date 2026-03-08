@@ -209,7 +209,7 @@ const Profile = () => {
                 <button
                   onClick={handleAvatarClick}
                   disabled={uploadingAvatar}
-                  className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="bg-blue-400 hover:bg-blue-500 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {uploadingAvatar ? 'Uploading...' : 'Upload Photo'}
                 </button>
@@ -218,7 +218,7 @@ const Profile = () => {
                   <button
                     onClick={handleDeleteAvatar}
                     disabled={uploadingAvatar}
-                    className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="bg-rose-400 hover:bg-rose-500 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     Remove Photo
                   </button>
@@ -231,7 +231,7 @@ const Profile = () => {
               <h2 className="text-3xl font-bold text-gray-900 mb-2">{user?.name}</h2>
               <p className="text-gray-600 text-lg">{user?.email}</p>
               <div className="mt-3">
-                <span className="inline-block bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-semibold">
+                <span className="inline-block bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm font-semibold">
                   Active Member
                 </span>
               </div>
@@ -266,7 +266,7 @@ const Profile = () => {
         </div>
 
         {/* Statistics Card */}
-        <div className="bg-white rounded-lg shadow-md p-8 mb-6">
+        <div className="bg-cyan-50 rounded-lg shadow-md p-8 mb-6">
           <h3 className="text-xl font-bold text-gray-900 mb-6">Your Activity</h3>
           
           {loading ? (
@@ -292,12 +292,12 @@ const Profile = () => {
         </div>
 
         {/* Actions Card */}
-        <div className="bg-white rounded-lg shadow-md p-8">
+        <div className="bg-cyan-50 rounded-lg shadow-md p-8">
           <h3 className="text-xl font-bold text-gray-900 mb-6">Account Actions</h3>
           
           <button
             onClick={() => setShowLogoutConfirm(true)}
-            className="w-full bg-red-500 hover:bg-red-600 text-white font-semibold py-3 px-6 rounded-lg transition-colors"
+            className="w-full bg-rose-400 hover:bg-rose-500 text-white font-semibold py-3 px-6 rounded-lg transition-colors"
           >
             Logout
           </button>
@@ -306,7 +306,7 @@ const Profile = () => {
         {/* Logout Confirmation Dialog */}
         {showLogoutConfirm && (
           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-            <div className="bg-white rounded-lg shadow-xl max-w-md w-full p-6">
+            <div className="bg-cyan-50 rounded-lg shadow-xl max-w-md w-full p-6">
               <h3 className="text-xl font-bold text-gray-900 mb-4">Confirm Logout</h3>
               <p className="text-gray-600 mb-6">
                 Are you sure you want to logout? You'll need to login again to access your notes.
@@ -314,13 +314,13 @@ const Profile = () => {
               <div className="flex space-x-4">
                 <button
                   onClick={() => setShowLogoutConfirm(false)}
-                  className="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-3 px-6 rounded-lg transition-colors"
+                  className="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold py-3 px-6 rounded-lg transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleLogout}
-                  className="flex-1 bg-red-500 hover:bg-red-600 text-white font-semibold py-3 px-6 rounded-lg transition-colors"
+                  className="flex-1 bg-rose-400 hover:bg-rose-500 text-white font-semibold py-3 px-6 rounded-lg transition-colors"
                 >
                   Logout
                 </button>
