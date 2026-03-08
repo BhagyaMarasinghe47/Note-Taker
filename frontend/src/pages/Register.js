@@ -39,7 +39,7 @@ const Register = () => {
     try {
       const data = await register(formData.name, formData.email, formData.password);
       setUser(data);
-      navigate('/notes');
+      navigate('/dashboard');
     } catch (err) {
       setError(err.response?.data?.message || 'Registration failed. Please try again.');
     } finally {
@@ -48,22 +48,30 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
-      <div className="bg-white rounded-lg shadow-xl p-8 w-full max-w-md">
+    <div 
+      className="min-h-screen flex items-center justify-end p-8 md:p-16"
+      style={{
+        backgroundImage: 'url(/flat-lay-clean-office-desk.jpg)',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat'
+      }}
+    >
+      <div className="bg-white/20 backdrop-blur-xl rounded-2xl shadow-2xl p-8 w-full max-w-md border border-white/30">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-800 mb-2">Create Account</h1>
-          <p className="text-gray-600">Join us today</p>
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">Create Account</h1>
+          <p className="text-gray-700">Join us today</p>
         </div>
 
         {error && (
-          <div className="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded mb-4">
+          <div className="bg-red-100/80 border border-red-300 text-red-700 px-4 py-3 rounded mb-4 backdrop-blur-sm">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
+            <label htmlFor="name" className="block text-sm font-semibold text-gray-900 mb-2">
               Full Name
             </label>
             <input
@@ -74,12 +82,12 @@ const Register = () => {
               onChange={handleChange}
               placeholder="e.g., Bhagya Marasinghe"
               required
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-4 py-3 bg-white/60 backdrop-blur-sm border border-white/50 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-400 focus:bg-white/80 transition-all"
             />
           </div>
 
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+            <label htmlFor="email" className="block text-sm font-semibold text-gray-900 mb-2">
               Email Address
             </label>
             <input
@@ -90,13 +98,13 @@ const Register = () => {
               onChange={handleChange}
               placeholder="e.g., bhagya@example.com"
               required
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-4 py-3 bg-white/60 backdrop-blur-sm border border-white/50 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-400 focus:bg-white/80 transition-all"
             />
-            <p className="text-xs text-gray-500 mt-1">Use firstname@example.com format</p>
+            <p className="text-xs text-gray-800 mt-1 font-medium">Use firstname@example.com format</p>
           </div>
 
           <div>
-            <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
+            <label htmlFor="password" className="block text-sm font-semibold text-gray-900 mb-2">
               Password
             </label>
             <input
@@ -107,12 +115,12 @@ const Register = () => {
               onChange={handleChange}
               placeholder="At least 6 characters"
               required
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-4 py-3 bg-white/60 backdrop-blur-sm border border-white/50 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-400 focus:bg-white/80 transition-all"
             />
           </div>
 
           <div>
-            <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700 mb-2">
+            <label htmlFor="confirmPassword" className="block text-sm font-semibold text-gray-900 mb-2">
               Confirm Password
             </label>
             <input
@@ -123,23 +131,23 @@ const Register = () => {
               onChange={handleChange}
               placeholder="Re-enter password"
               required
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-4 py-3 bg-white/60 backdrop-blur-sm border border-white/50 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-400 focus:bg-white/80 transition-all"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition duration-200 disabled:bg-blue-300 disabled:cursor-not-allowed font-medium"
+            className="w-full bg-blue-600/90 hover:bg-blue-700 text-white py-3 px-4 rounded-lg transition duration-200 disabled:bg-blue-300 disabled:cursor-not-allowed font-semibold shadow-lg backdrop-blur-sm"
           >
             {loading ? 'Creating account...' : 'Sign Up'}
           </button>
         </form>
 
         <div className="mt-6 text-center">
-          <p className="text-gray-600">
+          <p className="text-gray-800">
             Already have an account?{' '}
-            <Link to="/login" className="text-blue-600 hover:text-blue-700 font-medium">
+            <Link to="/login" className="text-blue-700 hover:text-blue-800 font-semibold underline">
               Sign in
             </Link>
           </p>

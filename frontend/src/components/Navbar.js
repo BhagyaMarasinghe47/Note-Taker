@@ -13,11 +13,11 @@ const Navbar = () => {
         <div className="flex justify-between h-16">
           <div className="flex items-center space-x-8">
             <Link to="/notes" className="flex items-center space-x-3 group">
-              <div className="bg-blue-100 p-2 rounded-lg group-hover:bg-blue-200 transition-all">
-                <span className="text-2xl font-bold text-blue-600">NT</span>
+              <div className="w-12 h-12 rounded-lg overflow-hidden group-hover:opacity-90 transition-all">
+                <img src="/logo.png" alt="QuickNote Logo" className="w-full h-full object-cover" />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-gray-900">Note Taker</h1>
+                <h1 className="text-xl font-bold text-gray-900">QuickNote</h1>
                 <p className="text-xs text-gray-500">Collaborate & Create</p>
               </div>
             </Link>

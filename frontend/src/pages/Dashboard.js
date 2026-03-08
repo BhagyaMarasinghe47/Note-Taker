@@ -60,12 +60,12 @@ const Dashboard = () => {
   );
 
   return (
-    <div className="min-h-screen bg-blue-50">
+    <div className="min-h-screen" style={{ backgroundColor: '#A8DADC' }}>
       <Navbar />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Hero Section */}
-        <div className="bg-gradient-to-r from-blue-50 to-indigo-100 rounded-2xl shadow-xl overflow-hidden mb-8">
+        <div className="bg-gradient-to-r from-cyan-50 to-blue-100 rounded-2xl shadow-xl overflow-hidden mb-8">
           <div className="grid md:grid-cols-2 gap-8 items-center p-8 md:p-12">
             {/* Left Illustration */}
             <div className="flex justify-center items-center">
@@ -74,6 +74,10 @@ const Dashboard = () => {
                   src="/hero-illustration.png" 
                   alt="Note taking illustration" 
                   className="w-full h-auto"
+                  onError={(e) => {
+                    console.error('Image failed to load');
+                    e.target.style.display = 'none';
+                  }}
                 />
               </div>
             </div>

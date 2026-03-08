@@ -135,7 +135,7 @@ const NoteEditor = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-blue-50">
+      <div className="min-h-screen" style={{ backgroundColor: '#A8DADC' }}>
         <Navbar />
         <div className="max-w-6xl mx-auto px-4 py-8">
           <div className="text-center py-20">
@@ -148,7 +148,7 @@ const NoteEditor = () => {
   }
 
   return (
-    <div className="min-h-screen bg-blue-50">
+    <div className="min-h-screen" style={{ backgroundColor: '#A8DADC' }}>
       <Navbar />
       
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
