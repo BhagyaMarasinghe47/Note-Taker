@@ -1,13 +1,15 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import Navbar from '../components/Navbar';
 import { logout } from '../services/authService';
 import { getNotes } from '../services/notesService';
+import { uploadAvatar, deleteAvatar } from '../services/avatarService';
 
 const Profile = () => {
   const { user, setUser } = useAuth();
   const navigate = useNavigate();
+  const fileInputRef = useRef(null);
   const [stats, setStats] = useState({
     totalNotes: 0,
     ownedNotes: 0,
@@ -15,6 +17,8 @@ const Profile = () => {
   });
   const [loading, setLoading] = useState(true);
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+  const [uploadingAvatar, setUploadingAvatar] = useState(false);
+  const [avatarMessage, setAvatarMessage] = useState('');
 
   useEffect(() => {
     fetchUserStats();
@@ -59,8 +63,78 @@ const Profile = () => {
     }
   };
 
+  const handleAvatarClick = () => {
+    fileInputRef.current?.click();
+  };
+
+  const handleAvatarChange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    // Validate file type
+    if (!file.type.startsWith('image/')) {
+      setAvatarMessage('Please select an image file');
+      setTimeout(() => setAvatarMessage(''), 3000);
+      return;
+    }
+
+    // Validate file size (5MB)
+    if (file.size > 5 * 1024 * 1024) {
+      setAvatarMessage('File size must be less than 5MB');
+      setTimeout(() => setAvatarMessage(''), 3000);
+      return;
+    }
+
+    try {
+      setUploadingAvatar(true);
+      setAvatarMessage('');
+      
+      const formData = new FormData();
+      formData.append('avatar', file);
+      
+      const response = await uploadAvatar(formData);
+      
+      // Update user context with new avatar
+      setUser(prev => ({ ...prev, avatar: response.avatar }));
+      
+      setAvatarMessage('Avatar updated successfully!');
+      setTimeout(() => setAvatarMessage(''), 3000);
+    } catch (err) {
+      console.error('Avatar upload failed:', err);
+      setAvatarMessage(err.response?.data?.message || 'Failed to upload avatar');
+      setTimeout(() => setAvatarMessage(''), 3000);
+    } finally {
+      setUploadingAvatar(false);
+      // Reset file input
+      if (fileInputRef.current) {
+        fileInputRef.current.value = '';
+      }
+    }
+  };
+
+  const handleDeleteAvatar = async () => {
+    try {
+      setUploadingAvatar(true);
+      setAvatarMessage('');
+      
+      const response = await deleteAvatar();
+      
+      // Update user context with default avatar
+      setUser(prev => ({ ...prev, avatar: response.avatar }));
+      
+      setAvatarMessage('Avatar reset to default');
+      setTimeout(() => setAvatarMessage(''), 3000);
+    } catch (err) {
+      console.error('Avatar deletion failed:', err);
+      setAvatarMessage('Failed to reset avatar');
+      setTimeout(() => setAvatarMessage(''), 3000);
+    } finally {
+      setUploadingAvatar(false);
+    }
+  };
+
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen bg-blue-50">
       <Navbar />
       
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -74,12 +148,82 @@ const Profile = () => {
 
         {/* Profile Card */}
         <div className="bg-white rounded-lg shadow-md p-8 mb-6">
-          <div className="flex items-center space-x-6 mb-8">
-            {/* Avatar */}
-            <div className="bg-blue-500 rounded-full w-24 h-24 flex items-center justify-center shadow-lg">
-              <span className="text-4xl font-bold text-white">
-                {user?.name?.charAt(0).toUpperCase()}
-              </span>
+          {avatarMessage && (
+            <div className={`mb-4 px-4 py-3 rounded-lg ${
+              avatarMessage.includes('success') || avatarMessage.includes('updated') || avatarMessage.includes('reset')
+                ? 'bg-green-100 text-green-800 border border-green-300'
+                : 'bg-red-100 text-red-800 border border-red-300'
+            }`}>
+              {avatarMessage}
+            </div>
+          )}
+          
+          <div className="flex items-start space-x-6 mb-8">
+            {/* Avatar with Upload */}
+            <div className="flex flex-col items-center space-y-3">
+              <div className="relative group">
+                <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-blue-300 shadow-lg">
+                  {user?.avatar ? (
+                    <img 
+                      src={user.avatar.startsWith('/uploads') 
+                        ? `http://localhost:5000${user.avatar}` 
+                        : user.avatar.startsWith('http') 
+                          ? user.avatar 
+                          : '/default-avatar.png'
+                      } 
+                      alt={user?.name}
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        e.target.src = '/default-avatar.png';
+                      }}
+                    />
+                  ) : (
+                    <div className="bg-blue-500 w-full h-full flex items-center justify-center">
+                      <span className="text-5xl font-bold text-white">
+                        {user?.name?.charAt(0).toUpperCase()}
+                      </span>
+                    </div>
+                  )}
+                </div>
+                
+                {/* Overlay on hover */}
+                <div 
+                  onClick={handleAvatarClick}
+                  className="absolute inset-0 bg-black bg-opacity-50 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                >
+                  <span className="text-white text-sm font-semibold">Change</span>
+                </div>
+              </div>
+              
+              {/* Hidden file input */}
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                onChange={handleAvatarChange}
+                className="hidden"
+              />
+              
+              {/* Avatar buttons */}
+              <div className="flex flex-col space-y-2 w-full">
+                <button
+                  onClick={handleAvatarClick}
+                  disabled={uploadingAvatar}
+                  className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {uploadingAvatar ? 'Uploading...' : 'Upload Photo'}
+                </button>
+                
+                {user?.avatar && user.avatar !== '/default-avatar.png' && (
+                  <button
+                    onClick={handleDeleteAvatar}
+                    disabled={uploadingAvatar}
+                    className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    Remove Photo
+                  </button>
+                )}
+              </div>
             </div>
             
             {/* User Info */}
@@ -151,30 +295,12 @@ const Profile = () => {
         <div className="bg-white rounded-lg shadow-md p-8">
           <h3 className="text-xl font-bold text-gray-900 mb-6">Account Actions</h3>
           
-          <div className="space-y-4">
-            <button
-              onClick={() => navigate('/notes')}
-              className="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg transition-colors flex items-center justify-center space-x-2"
-            >
-              <span>Go to My Notes</span>
-              <span>→</span>
-            </button>
-            
-            <button
-              onClick={() => navigate('/dashboard')}
-              className="w-full bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-6 rounded-lg transition-colors flex items-center justify-center space-x-2"
-            >
-              <span>View Dashboard</span>
-              <span>→</span>
-            </button>
-            
-            <button
-              onClick={() => setShowLogoutConfirm(true)}
-              className="w-full bg-red-500 hover:bg-red-600 text-white font-semibold py-3 px-6 rounded-lg transition-colors"
-            >
-              Logout
-            </button>
-          </div>
+          <button
+            onClick={() => setShowLogoutConfirm(true)}
+            className="w-full bg-red-500 hover:bg-red-600 text-white font-semibold py-3 px-6 rounded-lg transition-colors"
+          >
+            Logout
+          </button>
         </div>
 
         {/* Logout Confirmation Dialog */}

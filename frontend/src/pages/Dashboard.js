@@ -60,15 +60,50 @@ const Dashboard = () => {
   );
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen bg-blue-50">
       <Navbar />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Hero Section */}
+        <div className="bg-gradient-to-r from-blue-50 to-indigo-100 rounded-2xl shadow-xl overflow-hidden mb-8">
+          <div className="grid md:grid-cols-2 gap-8 items-center p-8 md:p-12">
+            {/* Left Illustration */}
+            <div className="flex justify-center items-center">
+              <div className="relative w-full max-w-md">
+                <img 
+                  src="/hero-illustration.png" 
+                  alt="Note taking illustration" 
+                  className="w-full h-auto"
+                />
+              </div>
+            </div>
+            
+            {/* Right Content */}
+            <div className="space-y-6">
+              <h1 className="text-5xl md:text-6xl font-bold text-gray-900">
+                Take <span className="italic">notes</span> and <span className="italic">share</span>
+              </h1>
+              <h2 className="text-4xl md:text-5xl font-bold text-blue-600 italic" style={{ fontFamily: 'cursive' }}>
+                with ease
+              </h2>
+              <p className="text-lg text-gray-600 leading-relaxed">
+                Effortlessly capture and beautifully showcase your most precious moments with our user-friendly note-taking app. Collaborate on your ideas and share them seamlessly.
+              </p>
+              <button
+                onClick={() => navigate('/notes/new')}
+                className="bg-green-700 hover:bg-green-800 text-white font-semibold px-8 py-4 rounded-lg shadow-md transition-all duration-200 hover:shadow-lg"
+              >
+                Get Started
+              </button>
+            </div>
+          </div>
+        </div>
+
         {/* Welcome Section */}
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 mb-2">
+          <h2 className="text-3xl font-bold text-gray-900 mb-2">
             Welcome back, {user?.name?.split(' ')[0]}!
-          </h1>
+          </h2>
           <p className="text-gray-600 text-lg">
             Here's what's happening with your notes today.
           </p>
@@ -195,8 +230,28 @@ const Dashboard = () => {
         <div className="mt-8 bg-blue-50 border-2 border-blue-200 rounded-lg shadow-md p-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
-              <div className="bg-blue-200 rounded-full w-16 h-16 flex items-center justify-center">
-                <span className="text-2xl font-bold text-blue-700">{user?.name?.charAt(0).toUpperCase()}</span>
+              <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-blue-400">
+                {user?.avatar ? (
+                  <img 
+                    src={user.avatar.startsWith('/uploads') 
+                      ? `http://localhost:5000${user.avatar}` 
+                      : user.avatar.startsWith('http') 
+                        ? user.avatar 
+                        : '/default-avatar.png'
+                    } 
+                    alt={user?.name}
+                    className="w-full h-full object-cover"
+                    onError={(e) => {
+                      e.target.src = '/default-avatar.png';
+                    }}
+                  />
+                ) : (
+                  <div className="bg-blue-200 w-full h-full flex items-center justify-center">
+                    <span className="text-2xl font-bold text-blue-700">
+                      {user?.name?.charAt(0).toUpperCase()}
+                    </span>
+                  </div>
+                )}
               </div>
               <div>
                 <h3 className="text-xl font-bold text-gray-900">{user?.name}</h3>

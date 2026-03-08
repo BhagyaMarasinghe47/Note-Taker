@@ -75,8 +75,28 @@ const Navbar = () => {
               to="/profile"
               className="flex items-center space-x-2 hover:opacity-80 transition-opacity"
             >
-              <div className="bg-blue-100 p-2 rounded-lg">
-                <span className="text-xl font-bold text-blue-600">{user?.name?.charAt(0).toUpperCase()}</span>
+              <div className="w-12 h-12 rounded-lg overflow-hidden border-2 border-blue-300 hover:border-blue-400 transition-colors">
+                {user?.avatar ? (
+                  <img 
+                    src={user.avatar.startsWith('/uploads') 
+                      ? `http://localhost:5000${user.avatar}` 
+                      : user.avatar.startsWith('http') 
+                        ? user.avatar 
+                        : '/default-avatar.png'
+                    } 
+                    alt={user?.name}
+                    className="w-full h-full object-cover"
+                    onError={(e) => {
+                      e.target.src = '/default-avatar.png';
+                    }}
+                  />
+                ) : (
+                  <div className="bg-blue-100 w-full h-full flex items-center justify-center">
+                    <span className="text-xl font-bold text-blue-600">
+                      {user?.name?.charAt(0).toUpperCase()}
+                    </span>
+                  </div>
+                )}
               </div>
             </Link>
           </div>
